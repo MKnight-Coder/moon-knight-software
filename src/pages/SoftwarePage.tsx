@@ -94,7 +94,9 @@ export const SoftwarePage: React.FC<SoftwarePageProps> = ({ onSelectApp }) => {
       {/* Results Count */}
       <div className="flex items-center justify-between py-5 text-xs text-[#71717A] tabular-nums">
         <span>
-          Showing {filtered.length} {filtered.length === 1 ? 'application' : 'applications'}
+          {SOFTWARE_CATALOG.length === 0
+            ? 'No applications yet'
+            : `Showing ${filtered.length} ${filtered.length === 1 ? 'application' : 'applications'}`}
         </span>
         {(selectedCategory !== 'all' || query) && (
           <button
@@ -112,9 +114,13 @@ export const SoftwarePage: React.FC<SoftwarePageProps> = ({ onSelectApp }) => {
       {/* Architectural Hairline Grid */}
       {filtered.length === 0 ? (
         <div className="py-20 text-center rounded-2xl mk-glass">
-          <p className="text-base font-medium text-[#F5F5F7]">No matching tools found</p>
+          <p className="text-base font-medium text-[#F5F5F7]">
+            {SOFTWARE_CATALOG.length === 0 ? 'No software published yet' : 'No matching tools found'}
+          </p>
           <p className="text-sm text-[#A1A1AA] mt-1.5">
-            Try clearing your search or selecting another category.
+            {SOFTWARE_CATALOG.length === 0
+              ? 'New tools are on the way. Check back soon.'
+              : 'Try clearing your search or selecting another category.'}
           </p>
         </div>
       ) : (

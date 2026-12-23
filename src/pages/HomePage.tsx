@@ -113,7 +113,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
                 Featured Release
               </h2>
               <button
-                onClick={() => onSelectApp(featuredApp)}
+                onClick={() => featuredApp && onSelectApp(featuredApp)}
                 className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#D4D4D8] hover:text-white transition-colors cursor-pointer"
               >
                 <span>Details</span>
@@ -124,6 +124,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
               </button>
             </div>
 
+            {featuredApp ? (
             <div className="flex flex-col sm:flex-row gap-6 items-start">
               <div className="w-20 h-20 rounded-2xl mk-glass-subtle flex items-center justify-center shrink-0">
                 <AppIcon iconKey={featuredApp.iconKey} color={featuredApp.iconColor} size={44} />
@@ -172,6 +173,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
                 </div>
               </div>
             </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-6 items-start">
+                <div className="w-20 h-20 rounded-2xl mk-glass-subtle flex items-center justify-center shrink-0">
+                  <AppIcon iconKey="moon" color="#E11D48" size={44} />
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-[#F5F5F7]">
+                    First release coming soon
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#A1A1AA] leading-relaxed">
+                    No applications are published yet. New tools will appear here as soon as they
+                    are released.
+                  </p>
+                </div>
+              </div>
+            )}
           </article>
 
           {/* Latest Updates */}
@@ -193,6 +210,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
             </div>
 
             <div className="divide-y divide-white/[0.08] flex-1 flex flex-col justify-between">
+              {latestReleases.length === 0 && (
+                <p className="py-6 text-sm text-[#A1A1AA] leading-relaxed">
+                  No releases yet. Updates will show up here once the first tool is published.
+                </p>
+              )}
               {latestReleases.map((app) => (
                 <button
                   key={app.id}

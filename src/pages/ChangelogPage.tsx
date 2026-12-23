@@ -100,6 +100,15 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onSelectApp }) => 
             </article>
           );
         })}
+
+        {visibleEntries.length === 0 && (
+          <div className="py-20 text-center rounded-2xl mk-glass">
+            <p className="text-base font-medium text-[#F5F5F7]">No release notes yet</p>
+            <p className="text-sm text-[#A1A1AA] mt-1.5">
+              Updates will be recorded here as soon as the first tool ships.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

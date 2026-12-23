@@ -91,9 +91,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         <div className="max-h-[55vh] overflow-y-auto divide-y divide-white/[0.06]">
           {filtered.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="text-sm text-zinc-300 font-medium">No matching applications</p>
+              <p className="text-sm text-zinc-300 font-medium">
+                {apps.length === 0 ? 'No applications published yet' : 'No matching applications'}
+              </p>
               <p className="text-xs text-zinc-500 mt-1">
-                Try searching for SecureGuard, GameBoost, portable, or developer tools.
+                {apps.length === 0
+                  ? 'New tools will appear here once they are released.'
+                  : 'Try a different name, category, or packaging type.'}
               </p>
             </div>
           ) : (
