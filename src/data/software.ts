@@ -55,7 +55,41 @@ export const CATEGORIES: CategoryMeta[] = [
  * Add real published releases here. Intentionally empty until actual builds
  * are ready so the site never displays placeholder or fabricated software.
  */
-export const SOFTWARE_CATALOG: SoftwareApp[] = [];
+export const SOFTWARE_CATALOG: SoftwareApp[] = [
+  {
+    id: 'moonknight-optimizer',
+    name: 'MoonKnight Optimizer',
+    version: 'v1.0.0',
+    size: '118 KB',
+    platform: 'Windows',
+    category: 'utilities',
+    categoryLabel: 'Utilities',
+    packaging: 'Portable',
+    releaseDate: 'Dec 23, 2026',
+    summary: 'One-click performance optimizer for Windows and Android emulators.',
+    description:
+      'A lightweight portable optimizer that tunes your Windows PC and two Android emulators from a single window. Pick the options you need and apply them instantly - no installation required.',
+    features: ['Windows optimization', 'Emulator tuning', 'Portable single EXE'],
+    featured: true,
+    iconKey: 'moon',
+    iconColor: '#E11D48',
+    sha256: '43602bcfcbfdc8de8aae82dc3c5d9abd18f217eaba4463fc7e159499691a0ce2',
+    requirements: 'Windows 10 / 11 · Android emulator optional',
+    downloadUrl:
+      'https://github.com/MKnight-Coder/moon-knight-software/releases/download/v1.0.0/MoonKnightOptimizer-v1.0.0-win64.zip',
+    changelog: [
+      {
+        version: 'v1.0.0',
+        date: 'Dec 23, 2026',
+        notes: [
+          'First public release.',
+          'Optimization options for Windows and two Android emulators.',
+          'Portable single EXE - no installation required.',
+        ],
+      },
+    ],
+  },
+];
 
 export const CHANGELOG_FEED = SOFTWARE_CATALOG.flatMap((app) =>
   app.changelog.map((release) => ({

@@ -103,6 +103,13 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) 
 
   const handleDownload = () => {
     if (downloadState === 'downloading') return;
+
+    // Real release asset: open the hosted ZIP directly.
+    if (app.downloadUrl) {
+      window.open(app.downloadUrl, '_blank', 'noopener');
+      return;
+    }
+
     clearTimers();
 
     const targetApp = app;
