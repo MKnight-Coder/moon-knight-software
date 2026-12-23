@@ -1,0 +1,6 @@
+{
+  "name": "MOON KNIGHT Software Platform",
+  "description": "Independent software platform featuring thoughtfully crafted desktop applications, portable utilities, and developer tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
