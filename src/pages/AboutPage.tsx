@@ -9,7 +9,7 @@ interface AboutPageProps {
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-[1240px] mx-auto px-6 sm:px-8 pt-28 pb-24">
-      <div className="max-w-2xl mb-16">
+      <div className="max-w-2xl mb-16 stagger-in" style={{ animationDelay: '60ms' }}>
         <p className="text-xs font-medium tracking-[0.14em] text-[#E11D48] mb-3">
           Studio
         </p>
@@ -26,21 +26,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </p>
       </div>
 
-      {/* Concise factual metrics row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20">
-        {[
-          { value: `${SOFTWARE_CATALOG.length}`, label: 'Active native utilities' },
-          { value: '< 7 MB', label: 'Maximum installer footprint' },
-          { value: '100%', label: 'Local-first, zero telemetry' },
-        ].map((stat) => (
-          <div key={stat.label} className="mk-glass rounded-2xl px-7 py-8">
+      {/* Show real catalog count only when published software exists */}
+      {SOFTWARE_CATALOG.length > 0 && (
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20 stagger-in"
+          style={{ animationDelay: '130ms' }}
+        >
+          <div className="mk-glass rounded-2xl px-7 py-8">
             <p className="font-display text-3xl font-semibold text-[#F5F5F7] tabular-nums">
-              {stat.value}
+              {SOFTWARE_CATALOG.length}
             </p>
-            <p className="text-xs text-[#A1A1AA] mt-1.5">{stat.label}</p>
+            <p className="text-xs text-[#A1A1AA] mt-1.5">
+              Published {SOFTWARE_CATALOG.length === 1 ? 'application' : 'applications'}
+            </p>
           </div>
-        ))}
-      </div>
+          <div className="mk-glass rounded-2xl px-7 py-8">
+            <p className="font-display text-3xl font-semibold text-[#F5F5F7]">Local-first</p>
+            <p className="text-xs text-[#A1A1AA] mt-1.5">Zero trackers or mandatory accounts</p>
+          </div>
+        </div>
+      )}
 
       {/* Principles */}
       <div className="mb-16">
@@ -48,8 +53,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           Engineering Principles
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {ENGINEERING_PRINCIPLES.map((item) => (
-            <div key={item.index} className="mk-card rounded-2xl p-8 space-y-3">
+          {ENGINEERING_PRINCIPLES.map((item, idx) => (
+            <div
+              key={item.index}
+              style={{ animationDelay: `${180 + idx * 60}ms` }}
+              className="stagger-in mk-card rounded-2xl p-8 space-y-3"
+            >
               <span className="font-mono text-xs text-[#E11D48]">{item.index}.</span>
               <h3 className="font-display text-lg font-semibold text-[#F5F5F7]">{item.title}</h3>
               <p className="text-sm text-[#B4B4BC] leading-relaxed">{item.description}</p>

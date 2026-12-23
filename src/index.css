@@ -49,148 +49,122 @@
   );
 }
 
-/* Primary transparent frosted obsidian glass panel */
+/* Frosted dark glass surfaces */
 .mk-panel,
 .mk-glass {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(12, 12, 18, 0.36) 100%
-  );
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: rgba(14, 14, 18, 0.48);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 48px -20px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 48px -24px rgba(0, 0, 0, 0.7);
   transition:
-    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mk-panel-hover:hover,
 .mk-glass-hover:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(18, 18, 26, 0.46) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 22px 54px -18px rgba(0, 0, 0, 0.72);
-}
-
-/* Lighter transparent card for grids & secondary sections */
-.mk-card {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(10, 10, 16, 0.38) 100%
-  );
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  transition:
-    background 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.mk-card:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.075) 0%,
-    rgba(16, 16, 24, 0.5) 100%
-  );
+  background: rgba(18, 18, 24, 0.58);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Ultra-light frosted surface for inputs, pills, and icon chips */
+.mk-card {
+  background: rgba(12, 12, 16, 0.44);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-card:hover {
+  background: rgba(20, 20, 26, 0.56);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
 .mk-glass-subtle {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mk-glass-subtle:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Translucent modal surface */
 .mk-glass-modal {
-  background: linear-gradient(
-    180deg,
-    rgba(24, 24, 32, 0.72) 0%,
-    rgba(10, 10, 15, 0.82) 100%
-  );
-  backdrop-filter: blur(30px) saturate(145%);
-  -webkit-backdrop-filter: blur(30px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 16, 0.86);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 32px 80px -20px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 80px -20px rgba(0, 0, 0, 0.9);
 }
 
-/* Direction-aware page-to-page transition choreography */
-@keyframes pageEnterForward {
+/* Clean, glitch-free directional GPU page transitions across all 5 routes */
+@keyframes pageInForward {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageOutForward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+}
+
+@keyframes pageInBackward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageOutBackward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+}
+
+@keyframes staggerIn {
   from {
     opacity: 0;
-    transform: translate3d(44px, 0, 0) scale(0.985);
-    filter: blur(6px);
+    transform: translate3d(0, 18px, 0) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes pageExitForward {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(-36px, 0, 0) scale(0.985);
-    filter: blur(5px);
-  }
-}
-
-@keyframes pageEnterBackward {
-  from {
-    opacity: 0;
-    transform: translate3d(-44px, 0, 0) scale(0.985);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes pageExitBackward {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(36px, 0, 0) scale(0.985);
-    filter: blur(5px);
   }
 }
 
@@ -213,18 +187,6 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes ambientDrift {
-  0% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.05) translate3d(-0.5%, -0.4%, 0);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
   }
 }
 
@@ -264,23 +226,30 @@
 }
 
 .page-enter-forward {
-  animation: pageEnterForward 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity, filter;
+  animation: pageInForward 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 .page-exit-forward {
-  animation: pageExitForward 220ms cubic-bezier(0.4, 0, 1, 1) both;
-  will-change: transform, opacity, filter;
+  animation: pageOutForward 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+  pointer-events: none;
 }
 
 .page-enter-backward {
-  animation: pageEnterBackward 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity, filter;
+  animation: pageInBackward 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 .page-exit-backward {
-  animation: pageExitBackward 220ms cubic-bezier(0.4, 0, 1, 1) both;
-  will-change: transform, opacity, filter;
+  animation: pageOutBackward 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.stagger-in {
+  animation: staggerIn 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 .animate-fade-up {
@@ -289,11 +258,6 @@
 
 .animate-soft-swap {
   animation: softSwap 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-ambient-drift {
-  animation: ambientDrift 30s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-modal-backdrop {
@@ -318,9 +282,9 @@
   .page-exit-forward,
   .page-enter-backward,
   .page-exit-backward,
+  .stagger-in,
   .animate-fade-up,
   .animate-soft-swap,
-  .animate-ambient-drift,
   .animate-modal-backdrop,
   .animate-modal-panel,
   .route-progress {

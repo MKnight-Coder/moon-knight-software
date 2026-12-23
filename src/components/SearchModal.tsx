@@ -90,14 +90,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
         <div className="max-h-[55vh] overflow-y-auto divide-y divide-white/[0.06]">
           {filtered.length === 0 ? (
-            <div className="p-8 text-center">
-              <p className="text-sm text-zinc-300 font-medium">
-                {apps.length === 0 ? 'No applications published yet' : 'No matching applications'}
-              </p>
-              <p className="text-xs text-zinc-500 mt-1">
+            <div className="p-10 text-center">
+              <p className="text-sm text-zinc-200 font-medium">
                 {apps.length === 0
-                  ? 'New tools will appear here once they are released.'
-                  : 'Try a different name, category, or packaging type.'}
+                  ? 'No software published yet'
+                  : 'No matching applications'}
+              </p>
+              <p className="text-xs text-zinc-400 mt-1.5">
+                {apps.length === 0
+                  ? 'Published applications will appear here as soon as they are released.'
+                  : 'Try another keyword or clear your search query.'}
               </p>
             </div>
           ) : (
@@ -139,7 +141,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         </div>
 
         <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.02] border-t border-white/10 text-xs text-zinc-500">
-          <span>{filtered.length} applications available</span>
+          <span>
+            {filtered.length} {filtered.length === 1 ? 'application' : 'applications'} available
+          </span>
           <span className="font-mono">Esc to close</span>
         </div>
       </div>

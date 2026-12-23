@@ -31,7 +31,7 @@ export const ContactPage: React.FC = () => {
     <div className="max-w-[1240px] mx-auto px-6 sm:px-8 pt-28 pb-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left info column */}
-        <div className="lg:col-span-5 space-y-8">
+        <div className="lg:col-span-5 space-y-8 stagger-in" style={{ animationDelay: '60ms' }}>
           <div>
             <p className="text-xs font-medium tracking-[0.14em] text-[#E11D48] mb-3">
               Support
@@ -50,17 +50,17 @@ export const ContactPage: React.FC = () => {
               {
                 icon: <Mail size={16} className="text-[#E11D48]" />,
                 title: 'Direct correspondence',
-                body: 'support@moonknight.dev',
+                body: 'Use the form to draft your inquiry or bug report.',
               },
               {
                 icon: <Clock size={16} className="text-[#E11D48]" />,
-                title: 'Response window',
-                body: 'Within 1–2 business days',
+                title: 'Message delivery',
+                body: 'Form submission is currently client-side only — connect a backend endpoint to receive emails.',
               },
               {
                 icon: <ShieldCheck size={16} className="text-[#E11D48]" />,
                 title: 'Security reports',
-                body: 'Include the app version and SHA-256 hash when reporting vulnerabilities.',
+                body: 'Include the app version and checksum when reporting vulnerabilities.',
               },
             ].map((item) => (
               <div key={item.title} className="flex items-start gap-3.5">
@@ -75,16 +75,19 @@ export const ContactPage: React.FC = () => {
         </div>
 
         {/* Right validated form column */}
-        <div className="lg:col-span-7 mk-glass rounded-2xl p-6 sm:p-8">
+        <div
+          className="lg:col-span-7 mk-glass rounded-2xl p-6 sm:p-8 stagger-in"
+          style={{ animationDelay: '150ms' }}
+        >
           {submitted ? (
             <div className="py-14 text-center space-y-4 animate-soft-swap">
               <CheckCircle2 size={38} className="text-emerald-400 mx-auto" />
               <h2 className="font-display text-xl font-semibold text-[#F5F5F7]">
-                Message sent
+                Message validated
               </h2>
               <p className="text-sm text-[#A1A1AA] max-w-sm mx-auto">
-                Thank you, {name}. We logged your {topic.toLowerCase()} note and will reply to{' '}
-                <span className="text-[#F5F5F7]">{email}</span>.
+                No email service is connected yet, so this {topic.toLowerCase()} note for{' '}
+                <span className="text-[#F5F5F7]">{name}</span> was not sent externally.
               </p>
               <button
                 onClick={() => {
@@ -97,13 +100,14 @@ export const ContactPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#D4D4D8] mb-2">
+                  <label htmlFor="contact-name" className="block text-xs font-medium text-[#D4D4D8] mb-2">
                     Full Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -112,10 +116,11 @@ export const ContactPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#D4D4D8] mb-2">
+                  <label htmlFor="contact-email" className="block text-xs font-medium text-[#D4D4D8] mb-2">
                     Email Address
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -148,10 +153,11 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#D4D4D8] mb-2">
+                <label htmlFor="contact-message" className="block text-xs font-medium text-[#D4D4D8] mb-2">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}

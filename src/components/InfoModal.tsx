@@ -30,6 +30,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ type, onClose }) => {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-modal-backdrop"
       role="dialog"
       aria-modal="true"
+      aria-labelledby="info-modal-title"
       onClick={onClose}
     >
       <div
@@ -37,7 +38,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ type, onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
-          <h2 className="text-base font-semibold text-[#F5F5F7]">
+          <h2 id="info-modal-title" className="text-base font-semibold text-[#F5F5F7]">
             {type === 'privacy' ? 'Privacy Policy' : 'Terms of Use'}
           </h2>
           <button

@@ -31,6 +31,7 @@ export interface SoftwareApp {
   iconKey: 'moon' | 'shield' | 'gamepad' | 'settings' | 'terminal' | 'layers' | 'harddrive' | 'zap';
   iconColor: string;
   sha256: string;
+  downloadUrl?: string;
   requirements: string;
   changelog: SoftwareRelease[];
 }
@@ -42,7 +43,7 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: CategoryMeta[] = [
-  { id: 'all', label: 'All Software', description: 'Complete library of Windows applications and tools.' },
+  { id: 'all', label: 'All Software', description: 'Published Windows applications and tools.' },
   { id: 'desktop', label: 'Desktop', description: 'Native desktop applications engineered for daily focus.' },
   { id: 'portable', label: 'Portable', description: 'Zero-install executables built to run from any drive.' },
   { id: 'utilities', label: 'Utilities', description: 'Privacy, firewall, and disk maintenance essentials.' },
@@ -50,32 +51,10 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: 'development', label: 'Developer', description: 'Inspectors and helpers for local development workflows.' },
 ];
 
-// No applications are published yet.
-// To add a tool: copy the template below, fill in your app's details,
-// and append it to this array. Every page renders from this file.
-//
-// {
-//   id: 'my-app',
-//   name: 'My App',
-//   version: 'v1.0.0',
-//   size: '2.4 MB',
-//   platform: 'Windows',
-//   category: 'utilities',
-//   categoryLabel: 'Utilities',
-//   packaging: 'Portable',
-//   releaseDate: 'Dec 22, 2026',
-//   summary: 'One line about what it does.',
-//   description: 'Longer description of the app.',
-//   features: ['Fast', 'Portable'],
-//   featured: true,
-//   iconKey: 'moon',
-//   iconColor: '#E11D48',
-//   sha256: 'PASTE_SHA256_HERE',
-//   requirements: 'Windows 10 / 11 (64-bit)',
-//   changelog: [
-//     { version: 'v1.0.0', date: 'Dec 22, 2026', notes: ['Initial release.'] },
-//   ],
-// },
+/**
+ * Add real published releases here. Intentionally empty until actual builds
+ * are ready so the site never displays placeholder or fabricated software.
+ */
 export const SOFTWARE_CATALOG: SoftwareApp[] = [];
 
 export const CHANGELOG_FEED = SOFTWARE_CATALOG.flatMap((app) =>
@@ -93,24 +72,24 @@ export const ENGINEERING_PRINCIPLES = [
     index: '01',
     title: 'Small by design',
     description:
-      'Every application ships as a compact native binary under 7 MB. No bundled Chromium shells, no wasted disk space, and instant cold starts.',
+      'Focused tools built without unnecessary runtime shells, keeping downloads compact and startup fast.',
   },
   {
     index: '02',
     title: 'Local first, private always',
     description:
-      'No mandatory accounts, no silent telemetry, and no advertising SDKs. Your configuration and history never leave your workstation.',
+      'Designed to work offline without mandatory accounts, tracking scripts, or advertising SDKs.',
   },
   {
     index: '03',
     title: 'Verifiable releases',
     description:
-      'Every build publishes a plain-text changelog alongside its exact SHA-256 checksum so IT teams and power users can validate integrity before launch.',
+      'Every published build will list its exact version, release date, changelog, and SHA-256 checksum.',
   },
   {
     index: '04',
     title: 'Calm interfaces',
     description:
-      'Consistent keyboard shortcuts, clean typographic hierarchy, and zero pop-up interruptions keep everyday maintenance predictable.',
+      'Consistent keyboard navigation, clean visual hierarchy, and zero pop-up interruptions.',
   },
 ];
