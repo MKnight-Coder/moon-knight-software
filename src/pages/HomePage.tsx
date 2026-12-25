@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SOFTWARE_CATALOG, type PageId, type SoftwareApp } from '../data/software';
 import { AppIcon } from '../components/AppIcon';
+import { fetchDownloadCount } from '../utils/github';
 import { HeroAtmosphere } from '../components/HeroAtmosphere';
 
 interface HomePageProps {
@@ -27,6 +28,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
   const latestReleases = hasApps
     ? SOFTWARE_CATALOG.filter((a) => a.id !== featuredApp?.id).slice(0, 3)
     : [];
+
+  const [featuredDownloads, setFeaturedDownloads] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!featuredApp?.downloadUrl) { setFeaturedDownloads(null); return; }
+    const controller = new AbortController();
+    fetchDownloadCount(featuredApp.downloadUrl, controller.signal)
+      .then((count) => { if (count !== null) setFeaturedDownloads(count); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [featuredApp?.id, featuredApp?.downloadUrl]);
 
   return (
     <div className="relative min-h-[calc(100svh-4rem)] overflow-x-clip">
@@ -131,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
                     {featuredApp.summary}
                   </p>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA] tabular-nums">
+                                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA] tabular-nums">
                     <span className="inline-flex items-center gap-1.5 text-[#D4D4D8]">
                       <Monitor size={13} className="text-[#A1A1AA]" />
                       {featuredApp.platform}
@@ -141,6 +153,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectApp }) =
                     <span aria-hidden="true" className="text-zinc-600">·</span>
                     <span>{featuredApp.packaging}</span>
                   </div>
+                  {featuredDownloads !== null && (
+                    <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-white/[0.05] border border-white/[0.08] px-3 py-1.5 text-[#D4D4D8] w-fit">
+                      <Download size={15} className="text-[#E11D48]" />
+                      <span className="text-lg font-semibold text-[#F5F5F7] tabular-nums leading-none">{featuredDownloads.toLocaleString()}</span>
+                      <span className="text-xs text-[#A1A1AA]">downloads</span>
+                    </div>
+                  )}
 
                   <div className="mt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
                     <ul className="space-y-1.5 text-xs text-[#D4D4D8]">
