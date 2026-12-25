@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Clock, Mail, ShieldCheck } from 'lucide-react';
 
+const SUPPORT_EMAIL = 'mustobamim2@gmail.com';
+
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -24,6 +26,12 @@ export const ContactPage: React.FC = () => {
       return;
     }
     setError('');
+
+    const subject = encodeURIComponent(`[${topic}] Moon Knight Support - ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`
+    );
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -50,12 +58,20 @@ export const ContactPage: React.FC = () => {
               {
                 icon: <Mail size={16} className="text-[#E11D48]" />,
                 title: 'Direct correspondence',
-                body: 'Use the form to draft your inquiry or bug report.',
+                body: (
+                  <>
+                    Reach us directly at{' '}
+                    <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#F5F5F7] underline underline-offset-2 hover:text-[#E11D48] transition-colors">
+                      {SUPPORT_EMAIL}
+                    </a>
+                    {' '}or use the form.
+                  </>
+                ),
               },
               {
                 icon: <Clock size={16} className="text-[#E11D48]" />,
                 title: 'Message delivery',
-                body: 'Form submission is currently client-side only — connect a backend endpoint to receive emails.',
+                body: 'Submitting the form opens your mail app with your message ready to send to our inbox.',
               },
               {
                 icon: <ShieldCheck size={16} className="text-[#E11D48]" />,
@@ -83,11 +99,14 @@ export const ContactPage: React.FC = () => {
             <div className="py-14 text-center space-y-4 animate-soft-swap">
               <CheckCircle2 size={38} className="text-emerald-400 mx-auto" />
               <h2 className="font-display text-xl font-semibold text-[#F5F5F7]">
-                Message validated
+                Your mail app is ready
               </h2>
               <p className="text-sm text-[#A1A1AA] max-w-sm mx-auto">
-                No email service is connected yet, so this {topic.toLowerCase()} note for{' '}
-                <span className="text-[#F5F5F7]">{name}</span> was not sent externally.
+                We opened your email app with your {topic.toLowerCase()} note for{' '}
+                <span className="text-[#F5F5F7]">{name}</span>. Just hit send to reach us at{' '}
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#F5F5F7] underline underline-offset-2 hover:text-[#E11D48] transition-colors">
+                  {SUPPORT_EMAIL}
+                </a>.
               </p>
               <button
                 onClick={() => {

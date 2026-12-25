@@ -55,9 +55,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenLegal }) => {
           </button>
         </div>
 
-        <span className="text-xs text-[#71717A] whitespace-nowrap">
-          © 2026 MOON KNIGHT
-        </span>
+        <div className="flex flex-col items-center sm:items-end gap-1 text-xs text-[#71717A] whitespace-nowrap">
+          <a href="mailto:mustobamim2@gmail.com" className="hover:text-[#F5F5F7] transition-colors">
+            mustobamim2@gmail.com
+          </a>
+          <span>© 2026 MOON KNIGHT</span>
+        </div>
       </div>
     </footer>
   );
