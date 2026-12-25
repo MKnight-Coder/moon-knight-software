@@ -16,11 +16,31 @@ interface AppDetailModalProps {
   onClose: () => void;
 }
 
+type DownloadInfo = { count: number | null; url: string | null };
+
+function getGithubReleaseApi(downloadUrl?: string): { api: string; assetName: string } | null {
+  if (!downloadUrl) return null;
+  try {
+    const u = new URL(downloadUrl);
+    // https://github.com/{owner}/{repo}/releases/download/{tag}/{asset}
+    const m = u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
+    if (!m) return null;
+    const [, owner, repo, tag, assetName] = m;
+    return {
+      api: `https://api.github.com/repos/${owner}/${repo}/releases/tags/${tag}`,
+      assetName: decodeURIComponent(assetName),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) => {
   const [buildType, setBuildType] = useState<'Portable' | 'Installer'>('Portable');
   const [copiedHash, setCopiedHash] = useState(false);
   const [downloadState, setDownloadState] = useState<'idle' | 'downloading' | 'ready'>('idle');
   const [progress, setProgress] = useState(0);
+  const [downloadInfo, setDownloadInfo] = useState<DownloadInfo>({ count: null, url: null });
 
   const downloadTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -45,6 +65,36 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) 
     setProgress(0);
     return clearTimers;
   }, [app]);
+
+  useEffect(() => {
+    if (!app) {
+      setDownloadInfo({ count: null, url: null });
+      return;
+    }
+    const gh = getGithubReleaseApi(app.downloadUrl);
+    if (!gh) {
+      setDownloadInfo({ count: null, url: app.downloadUrl ?? null });
+      return;
+    }
+    const controller = new AbortController();
+    setDownloadInfo({ count: null, url: app.downloadUrl ?? null });
+    fetch(gh.api, {
+      signal: controller.signal,
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.assets)) return;
+        const asset = data.assets.find((a: any) => a.name === gh.assetName) || data.assets[0];
+        if (asset && typeof asset.download_count === 'number') {
+          setDownloadInfo({ count: asset.download_count, url: app.downloadUrl ?? null });
+        }
+      })
+      .catch(() => {
+        /* ignore - count just won't show */
+      });
+    return () => controller.abort();
+  }, [app?.id, app?.downloadUrl]);
 
   useEffect(() => {
     if (!app) return;
@@ -169,7 +219,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) 
                   </span>
                 )}
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA] tabular-nums">
+                            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA] tabular-nums">
                 <span>{app.platform}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono text-[#E4E4E7]">{app.version}</span>
@@ -177,6 +227,15 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) 
                 <span>{app.size}</span>
                 <span aria-hidden="true">·</span>
                 <span>{app.releaseDate}</span>
+                {downloadInfo.count !== null && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#D4D4D8]">
+                      <Download size={12} className="text-[#A1A1AA]" />
+                      <span>{downloadInfo.count.toLocaleString()} downloads</span>
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>
