@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowRight, PackageOpen, Search, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Download, PackageOpen, Search, X } from 'lucide-react';
 import { CATEGORIES, SOFTWARE_CATALOG, type CategoryId, type SoftwareApp } from '../data/software';
 import { AppIcon } from '../components/AppIcon';
+import { fetchDownloadCount } from '../utils/github';
 
 interface SoftwarePageProps {
   onSelectApp: (app: SoftwareApp) => void;
@@ -10,8 +11,20 @@ interface SoftwarePageProps {
 export const SoftwarePage: React.FC<SoftwarePageProps> = ({ onSelectApp }) => {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>('all');
   const [query, setQuery] = useState('');
+  const [downloadCounts, setDownloadCounts] = useState<Record<string, number>>({});
 
   const hasApps = SOFTWARE_CATALOG.length > 0;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    SOFTWARE_CATALOG.forEach((app) => {
+      if (!app.downloadUrl) return;
+      fetchDownloadCount(app.downloadUrl, controller.signal)
+        .then((count) => { if (count !== null) setDownloadCounts((prev) => ({ ...prev, [app.id]: count })); })
+        .catch(() => {});
+    });
+    return () => controller.abort();
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -174,14 +187,21 @@ export const SoftwarePage: React.FC<SoftwarePageProps> = ({ onSelectApp }) => {
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#71717A] tabular-nums">
-                    <span>
+                                    <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                    <span className="text-xs text-[#71717A] tabular-nums">
                       {app.packaging} · {app.size}
                     </span>
-                    <ArrowRight
-                      size={13}
-                      className="text-[#71717A] group-hover:text-white group-hover:translate-x-1 transition-all duration-150"
-                    />
+                    {downloadCounts[app.id] !== undefined ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.05] border border-white/[0.08] px-2 py-1 text-[#D4D4D8]" title={`${downloadCounts[app.id].toLocaleString()} downloads`}>
+                        <Download size={15} className="text-[#E11D48]" />
+                        <span className="text-base font-semibold text-[#F5F5F7] tabular-nums leading-none">{downloadCounts[app.id].toLocaleString()}</span>
+                      </span>
+                    ) : (
+                      <ArrowRight
+                        size={13}
+                        className="text-[#71717A] group-hover:text-white group-hover:translate-x-1 transition-all duration-150"
+                      />
+                    )}
                   </div>
                 </button>
               ))}

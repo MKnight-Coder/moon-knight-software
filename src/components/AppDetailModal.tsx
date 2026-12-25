@@ -10,29 +10,11 @@ import {
 } from 'lucide-react';
 import type { SoftwareApp } from '../data/software';
 import { AppIcon } from './AppIcon';
+import { fetchDownloadCount, type DownloadInfo } from '../utils/github';
 
 interface AppDetailModalProps {
   app: SoftwareApp | null;
   onClose: () => void;
-}
-
-type DownloadInfo = { count: number | null; url: string | null };
-
-function getGithubReleaseApi(downloadUrl?: string): { api: string; assetName: string } | null {
-  if (!downloadUrl) return null;
-  try {
-    const u = new URL(downloadUrl);
-    // https://github.com/{owner}/{repo}/releases/download/{tag}/{asset}
-    const m = u.pathname.match(/^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
-    if (!m) return null;
-    const [, owner, repo, tag, assetName] = m;
-    return {
-      api: `https://api.github.com/repos/${owner}/${repo}/releases/tags/${tag}`,
-      assetName: decodeURIComponent(assetName),
-    };
-  } catch {
-    return null;
-  }
 }
 
 export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) => {
@@ -67,32 +49,12 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({ app, onClose }) 
   }, [app]);
 
   useEffect(() => {
-    if (!app) {
-      setDownloadInfo({ count: null, url: null });
-      return;
-    }
-    const gh = getGithubReleaseApi(app.downloadUrl);
-    if (!gh) {
-      setDownloadInfo({ count: null, url: app.downloadUrl ?? null });
-      return;
-    }
+    if (!app) { setDownloadInfo({ count: null, url: null }); return; }
     const controller = new AbortController();
     setDownloadInfo({ count: null, url: app.downloadUrl ?? null });
-    fetch(gh.api, {
-      signal: controller.signal,
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!data || !Array.isArray(data.assets)) return;
-        const asset = data.assets.find((a: any) => a.name === gh.assetName) || data.assets[0];
-        if (asset && typeof asset.download_count === 'number') {
-          setDownloadInfo({ count: asset.download_count, url: app.downloadUrl ?? null });
-        }
-      })
-      .catch(() => {
-        /* ignore - count just won't show */
-      });
+    fetchDownloadCount(app.downloadUrl, controller.signal)
+      .then((count) => { if (count !== null) setDownloadInfo({ count, url: app.downloadUrl ?? null }); })
+      .catch(() => {});
     return () => controller.abort();
   }, [app?.id, app?.downloadUrl]);
 
